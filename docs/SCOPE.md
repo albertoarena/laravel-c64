@@ -8,7 +8,10 @@ Show the shape of Laravel in C64 BASIC V2, for fun and for a few posts. Keep it 
 
 The work has six phases. Each phase ends with a screen that works in VICE.
 
-1. **Toolchain.** Add `src/app.bas`, a small `build.sh` and the `.gitignore`. The script converts the source with `petcat`, runs it headless with `x64sc` and saves `build/screen.png`. The phase is done when the first prototype runs.
+1. **Toolchain.** Add `src/app.bas`, `build.sh` and `test.sh`.
+   - `build.sh` converts the source with `petcat`, runs it headless with `x64sc` and saves `build/screen.png`.
+   - `test.sh` runs each test in `tests/` headless and reports pass or fail.
+   - The phase is done when the first prototype runs and its route lookup test passes.
 2. **Router.** Keep a route table in `DATA` lines. A prompt reads a path, and a lookup finds the route. A `GOSUB` calls the controller. An unknown path prints `404 NOT FOUND`. The prompt repeats until the user types `exit`.
 3. **Views.** Use text templates with placeholders, for example `hello, {name}!`. A small subroutine replaces the placeholders before `PRINT`. The joke name is "Blade 64".
 4. **Middleware.** Run a check before each controller. Example: a route returns `403 FORBIDDEN` until the user types a token.

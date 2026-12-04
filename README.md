@@ -4,7 +4,9 @@ A very small Laravel-shaped framework in Commodore 64 BASIC V2. A fun experiment
 
 ## What it does
 
-Nothing yet. The first phase adds the toolchain and a first program. This section lists only the parts that work.
+The program has a fixed route table with two routes: `/` and `/users`. It requests `/` and prints `200 OK` and `HELLO, WORLD!`. An unknown path prints `404 NOT FOUND`.
+
+This section lists only the parts that work.
 
 ## Run it
 
@@ -13,6 +15,12 @@ Nothing yet. The first phase adds the toolchain and a first program. This sectio
 
    ```sh
    ./build.sh
+   ```
+
+3. Run the tests:
+
+   ```sh
+   ./test.sh
    ```
 
 ## Limits

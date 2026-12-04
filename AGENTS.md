@@ -31,12 +31,38 @@ x64sc -default -silent -warp -autostart build/app.prg -limitcycles 8000000 -exit
 
 Exit code 1 is normal here. VICE stops at the cycle limit.
 
+`./build.sh` does both steps. `./test.sh` runs the tests.
+
+## Workflow: tests first
+
+This project follows TDD. Each test runs in VICE, so a test run takes a few seconds.
+
+1. Write or change a test in `tests/<name>_test.bas` first.
+2. Run `./test.sh` and confirm that the test fails (red).
+3. Change `src/app.bas` until the test passes (green).
+4. Make the code easier to read without breaking other tests (refactor).
+5. Run `./build.sh` and read the screen.
+
+Put the logic in subroutines with fixed inputs and outputs, so that a test can call them. Keep `INPUT` and the screen output in the main program.
+
+`test.sh` merges each test file with `src/app.bas` and `tests/lib.bas` in line order. Keep these limits:
+
+- The app uses lines 10 to 49999.
+- A test file uses line 1 (`goto 50000`) and lines 50000 to 59999.
+- The test library uses lines 60000 and up.
+- Test variable names start with `z`. App variable names must not start with `z`.
+
+A test file calls `gosub 60000` first and ends with `goto 60900`. Between them, it sets `zt$` (the test name), the actual value and the expected value, then calls a check:
+
+- `gosub 60100` compares the numbers `za` and `ze`.
+- `gosub 60200` compares the strings `za$` and `ze$`.
+
 ## Hard rules
 
 1. Use BASIC V2 only, for the stock C64. Do not use extensions, cartridges or assembly, unless the maintainer approves it in `docs/DECISIONS.md`.
 2. Check every change in VICE before you call it done. Save the screen with `-exitscreenshot` and read it. Do not claim output that you did not see on the screen.
 3. Do not copy code from other projects or from the Laravel source code. Write original code only.
-4. Ask before you add a script. The build script in `docs/SCOPE.md` is approved.
+4. Ask before you add a script. `build.sh` and `test.sh` are approved.
 
 ## Writing rules (for all files in this repo)
 
