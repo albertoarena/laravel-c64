@@ -1,0 +1,7 @@
+.DS_Store
+AGENTS.local.md
+CLAUDE.local.md
+.claude/settings.local.json
+build/
+*.prg
+*.d64
