@@ -11,7 +11,7 @@ The program shows a `PATH?` prompt. Type a path and press RETURN:
 - Any other path prints `404 NOT FOUND`.
 - `exit` stops the program.
 
-The routes are in a route table in `DATA` lines.
+The routes are in a route table in `DATA` lines. Each controller makes its body from a view template, for example `hello, [name]!`. The view part is called "Blade 64".
 
 This section lists only the parts that work.
 
@@ -66,6 +66,8 @@ The run is correct when the last line is `Screen saved to build/screen.png`. If 
 - There is no HTTP. You type the path at a prompt.
 - The code uses BASIC V2 only.
 - Only the first 2 characters of a variable name count.
+- A template uses square brackets, `[name]`, because the C64 has no curly braces.
+- A template has at most 10 values. One render takes about 0.3 seconds.
 
 ## License
 

@@ -14,3 +14,13 @@ Source: VICE 3.10 screenshot stopped at `LOADING`. With the option, `tests/route
 Context: The prompt uses `INPUT`. The tests call subroutines, so they do not check the prompt or the screen output.
 Decision: `build.sh` takes an optional text and gives it to `-keybuf`. `\n` is RETURN. Check the result on `build/screen.png`.
 Source: VICE 3.10 run with `/`, `/users`, `/nope` and `exit`: the screen showed each response, then `BYE`.
+
+## 2026-12-04: Templates use square brackets
+Context: The scope used `{name}` as the example placeholder. `petcat` reads `{...}` in a string as a control code and stops with an error. The C64 character set also has no curly braces: character 123 shows as a graphic.
+Decision: A placeholder is `[name]`. An unknown name and a missing `]` stay in the output as they are.
+Source: `petcat` error "unknown control code: name}!". VICE 3.10 screenshot of `CHR$(123)` and of `[NAME]`.
+
+## 2026-12-04: Render a template one character at a time
+Context: BASIC V2 has no string search function. A `FOR` loop also runs at least once, also when the end value is smaller than the start value.
+Decision: The render subroutine reads the template with `MID$` one character at a time. It does not start the value loop when there are no values. The arrays use the automatic size of 10, so a template has at most 10 values.
+Source: `tests/view_test.bas`: without the check, "clear values" failed. VICE 3.10 timing with `TI`: 10 renders of `hello, [name]!` took 201 jiffies (about 0.33 seconds each).

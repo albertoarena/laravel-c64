@@ -13,7 +13,7 @@ The work has six phases. Each phase ends with a screen that works in VICE.
    - `test.sh` runs each test in `tests/` headless and reports pass or fail.
    - The phase is done when the first prototype runs and its route lookup test passes.
 2. **Router.** Keep a route table in `DATA` lines. A prompt reads a path, and a lookup finds the route. A `GOSUB` calls the controller. An unknown path prints `404 NOT FOUND`. The prompt repeats until the user types `exit`.
-3. **Views.** Use text templates with placeholders, for example `hello, {name}!`. A small subroutine replaces the placeholders before `PRINT`. The joke name is "Blade 64".
+3. **Views.** Use text templates with placeholders, for example `hello, [name]!`. A small subroutine replaces the placeholders before `PRINT`. The joke name is "Blade 64".
 4. **Middleware.** Run a check before each controller. Example: a route returns `403 FORBIDDEN` until the user types a token.
 5. **Artisan.** Accept commands at the same prompt:
    - `route:list` prints the route table.
