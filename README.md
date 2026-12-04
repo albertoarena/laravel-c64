@@ -4,17 +4,30 @@ A very small Laravel-shaped framework in Commodore 64 BASIC V2. A fun experiment
 
 ## What it does
 
-The program has a fixed route table with two routes: `/` and `/users`. It requests `/` and prints `200 OK` and `HELLO, WORLD!`. An unknown path prints `404 NOT FOUND`.
+The program shows a `PATH?` prompt. Type a path and press RETURN:
+
+- `/` prints `200 OK` and `HELLO, WORLD!`.
+- `/users` prints `200 OK` and `USERS: ADA, LINUS`.
+- Any other path prints `404 NOT FOUND`.
+- `exit` stops the program.
+
+The routes are in a route table in `DATA` lines.
 
 This section lists only the parts that work.
 
 ## Run it
 
 1. Install the VICE emulator. On macOS, run `brew install vice`.
-2. Build and run the program:
+2. Build and run the program. The argument is the text to type at the prompt:
 
    ```sh
-   ./build.sh
+   ./build.sh '/\n/users\nexit\n'
+   ```
+
+   The screen is saved to `build/screen.png`. Open it to see the result:
+
+   ```sh
+   open build/screen.png
    ```
 
 3. Run the tests:
@@ -22,6 +35,31 @@ This section lists only the parts that work.
    ```sh
    ./test.sh
    ```
+
+### VICE messages
+
+`build.sh` shows the VICE messages. Many lines start with `Error -`, but they are normal. Some numbers can be different on your computer:
+
+```text
+Error - failed to retrieve executable path, falling back to getcwd() + argv[0]
+DriveROM: Error - 2000 ROM image not found. Hardware-level 2000 emulation is not available.
+DriveROM: Error - 4000 ROM image not found. Hardware-level 4000 emulation is not available.
+DriveROM: Error - CMDHD ROM image not found. Hardware-level CMDHD emulation is not available.
+Filesystem Image Probe: Error - Import GCR: Unknown GCR image version 199.
+Tape: Error - Cannot open file `build/app.prg'
+Error - no CRT header found.
+Main CPU: Error - cycle limit reached.
+Screen saved to build/screen.png
+```
+
+- `failed to retrieve executable path`: VICE does not find its own folder on macOS. It uses a different method and continues.
+- `ROM image not found`: Some rare disk drives have no ROM in the Homebrew package. This project does not use these drives.
+- `Filesystem Image Probe`, `Tape`, `no CRT header found`: VICE tries to open the program as a disk, a tape and a cartridge first. Then it runs it as a program.
+- `cycle limit reached`: The script stops VICE after a fixed number of cycles. This is how a headless run ends.
+
+The run is correct when the last line is `Screen saved to build/screen.png`. If a step fails, the script stops before that line and exits with an error code.
+
+`test.sh` keeps the VICE messages in `build/test/<name>/vice.log`.
 
 ## Limits
 

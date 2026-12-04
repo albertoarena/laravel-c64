@@ -26,12 +26,18 @@ petcat -w2 -o build/app.prg -- src/app.bas
 Run the program headless and save the screen:
 
 ```sh
-x64sc -default -silent -warp -autostart build/app.prg -limitcycles 8000000 -exitscreenshot build/screen.png
+x64sc -default -silent -warp -autostartprgmode 1 -autostart build/app.prg -limitcycles 20000000 -exitscreenshot build/screen.png
 ```
 
-Exit code 1 is normal here. VICE stops at the cycle limit.
+Exit code 1 is normal here. VICE stops at the cycle limit. VICE also prints lines that start with `Error -`. The README section "VICE messages" explains them. `-autostartprgmode 1` puts the program in memory, so VICE does not load it from a slow emulated drive.
 
-`./build.sh` does both steps. `./test.sh` runs the tests.
+`./build.sh` does both steps. To type at the prompt, give the text as an argument. Use `\n` for RETURN:
+
+```sh
+./build.sh '/\n/users\n/nope\nexit\n'
+```
+
+`./test.sh` runs the tests.
 
 ## Workflow: tests first
 
@@ -41,7 +47,7 @@ This project follows TDD. Each test runs in VICE, so a test run takes a few seco
 2. Run `./test.sh` and confirm that the test fails (red).
 3. Change `src/app.bas` until the test passes (green).
 4. Make the code easier to read without breaking other tests (refactor).
-5. Run `./build.sh` and read the screen.
+5. Run `./build.sh` with the input to type, and read the screen. This checks `INPUT` and the screen output, which the tests do not reach.
 
 Put the logic in subroutines with fixed inputs and outputs, so that a test can call them. Keep `INPUT` and the screen output in the main program.
 

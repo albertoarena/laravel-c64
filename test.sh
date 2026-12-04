@@ -22,7 +22,7 @@ for test in tests/*_test.bas; do
   # Drive 9 is a host folder. The test library writes its results there.
   # VICE exits with code 1 when it reaches the cycle limit. That is normal.
   x64sc -default -silent -warp -busdevice9 -fs9 "$dir/drive" +fs9savep00 \
-    -autostart "$dir/$name.prg" -limitcycles 8000000 \
+    -autostartprgmode 1 -autostart "$dir/$name.prg" -limitcycles 8000000 \
     -exitscreenshot "$dir/screen.png" > "$dir/vice.log" 2>&1 || [ $? -eq 1 ]
 
   if [ ! -f "$dir/drive/result" ]; then
