@@ -2,6 +2,8 @@
 
 A very small Laravel-shaped framework in Commodore 64 BASIC V2. A fun experiment.
 
+![The Laravel 64 prompt in VICE: four paths with their responses, then exit](docs/images/router.png)
+
 ## What it does
 
 The program shows a `PATH?` prompt. Type a path and press RETURN:
