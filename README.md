@@ -15,6 +15,12 @@ The program shows a `PATH?` prompt. Type a path and press RETURN:
 - Any other path prints `404 NOT FOUND`.
 - `exit` stops the program.
 
+The same prompt accepts these Artisan commands:
+
+- `route:list` prints each route with its controller number. A route with a guard shows `GUARD`.
+- `about` prints the version and the free memory.
+- `inspire` prints one line, at random. The lines are written for this project.
+
 The routes are in a route table in `DATA` lines. A route with a guard goes through the middleware first. Each controller makes its body from a view template, for example `hello, [name]!`. The view part is called "Blade 64".
 
 This section lists only the parts that work.

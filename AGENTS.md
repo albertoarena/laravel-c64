@@ -47,9 +47,9 @@ This project follows TDD. Each test runs in VICE, so a test run takes a few seco
 2. Run `./test.sh` and confirm that the test fails (red).
 3. Change `src/app.bas` until the test passes (green).
 4. Make the code easier to read without breaking other tests (refactor).
-5. Run `./build.sh` with the input to type, and read the screen. This checks `INPUT` and the screen output, which the tests do not reach.
+5. Run `./build.sh` with the input to type, and read the screen. This checks the keyboard input and the screen output, which the tests do not reach.
 
-Put the logic in subroutines with fixed inputs and outputs, so that a test can call them. Keep `INPUT` and the screen output in the main program.
+Put the logic in subroutines with fixed inputs and outputs, so that a test can call them. Keep the keyboard input and the screen output in the main program.
 
 `test.sh` merges each test file with `src/app.bas` and `tests/lib.bas` in line order. Keep these limits:
 

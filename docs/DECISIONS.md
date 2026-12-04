@@ -29,3 +29,18 @@ Source: `tests/view_test.bas`: without the check, "clear values" failed. VICE 3.
 Context: Phase 4 needs a check before a controller. BASIC V2 has no sessions and no hashing, and the token must not look like a real secret.
 Decision: Each route in the table has a guard field. The middleware gives `403` for a guarded route when the token is not `c64`. `login <token>` saves any token, and the middleware checks it on each request. `logout` clears it. Commands are checked before routes, so phase 5 can add the Artisan commands in the same subroutine.
 Source: `tests/middleware_test.bas`: 12 passed. VICE 3.10 run: `/admin` gave `403 FORBIDDEN`, then `200 OK` after `login c64`, and `403 FORBIDDEN` after `logout` or with a wrong token.
+
+## 2026-12-04: Read the prompt with GET, not INPUT
+Context: `INPUT` stops at `:` and `,`. The command `route:list` arrived as `route`, with `?EXTRA IGNORED`. The unit tests did not find this, because they set `r$` directly. A quote in the keyboard buffer before `INPUT` is a known fix, but it gave empty input with `-keybuf`.
+Decision: A subroutine reads one key at a time with `GET` until RETURN. It shows each key, and DEL removes the last one. A line has at most 33 characters, so that it fits after `PATH? `.
+Source: VICE 3.10 screenshots: `route:list` and `login a,b:c` arrived whole. `abx`, DEL, `c` gave `abc`.
+
+## 2026-12-04: Free memory above 32 KB
+Context: `FRE(0)` returns a signed 16-bit number. With about 36 KB free, it gave `-28776`.
+Decision: `about` adds 65536 when the number is negative.
+Source: VICE 3.10: `PRINT FRE(0)` gave `-28776`. `about` showed `FREE MEMORY: 36807 BYTES`.
+
+## 2026-12-04: Inspire lines
+Context: `inspire` must print original lines only. A line of 40 characters makes the C64 add an empty line, because the cursor moves to the next line.
+Decision: Five lines written for this project are in `DATA` after the route table. Each line has 39 characters at most. `RND` picks one, and line 10 starts `RND` from the clock.
+Source: `tests/artisan_test.bas`: 20 calls gave only known lines, and not always the same line. VICE 3.10 run: three calls gave three different lines.
