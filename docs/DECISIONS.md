@@ -24,3 +24,8 @@ Source: `petcat` error "unknown control code: name}!". VICE 3.10 screenshot of `
 Context: BASIC V2 has no string search function. A `FOR` loop also runs at least once, also when the end value is smaller than the start value.
 Decision: The render subroutine reads the template with `MID$` one character at a time. It does not start the value loop when there are no values. The arrays use the automatic size of 10, so a template has at most 10 values.
 Source: `tests/view_test.bas`: without the check, "clear values" failed. VICE 3.10 timing with `TI`: 10 renders of `hello, [name]!` took 201 jiffies (about 0.33 seconds each).
+
+## 2026-12-04: Middleware with a guard field and a fixed token
+Context: Phase 4 needs a check before a controller. BASIC V2 has no sessions and no hashing, and the token must not look like a real secret.
+Decision: Each route in the table has a guard field. The middleware gives `403` for a guarded route when the token is not `c64`. `login <token>` saves any token, and the middleware checks it on each request. `logout` clears it. Commands are checked before routes, so phase 5 can add the Artisan commands in the same subroutine.
+Source: `tests/middleware_test.bas`: 12 passed. VICE 3.10 run: `/admin` gave `403 FORBIDDEN`, then `200 OK` after `login c64`, and `403 FORBIDDEN` after `logout` or with a wrong token.
