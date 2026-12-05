@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  # Build the files again for a tag that already exists.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to build, for example v1.0.0
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: Install VICE
+        run: brew install vice
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+      - name: Run the tests
+        run: ./test.sh
+      - name: Build the program and the disk image
+        run: |
+          mkdir -p build/release
+          petcat -w2 -o build/release/laravel64.prg -- src/app.bas
+          c1541 -format "laravel 64,64" d64 build/release/laravel64.d64 \
+            -write build/release/laravel64.prg "laravel 64"
+      - name: Attach the files to the release
+        # A new tag gets a draft release. Write the notes, then publish it.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" > /dev/null 2>&1 ||
+            gh release create "$TAG" --draft --verify-tag \
+              --title "Laravel 64 ${TAG#v}" --notes "Write the notes before you publish."
+          gh release upload "$TAG" build/release/laravel64.prg build/release/laravel64.d64 --clobber

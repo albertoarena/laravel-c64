@@ -44,3 +44,8 @@ Source: VICE 3.10: `PRINT FRE(0)` gave `-28776`. `about` showed `FREE MEMORY: 36
 Context: `inspire` must print original lines only. A line of 40 characters makes the C64 add an empty line, because the cursor moves to the next line.
 Decision: Five lines written for this project are in `DATA` after the route table. Each line has 39 characters at most. `RND` picks one, and line 10 starts `RND` from the clock.
 Source: `tests/artisan_test.bas`: 20 calls gave only known lines, and not always the same line. VICE 3.10 run: three calls gave three different lines.
+
+## 2026-12-05: Build the release files in GitHub Actions
+Context: The v1.0.0 files were built by hand, and the repository did not record the commands.
+Decision: A `v*` tag starts `.github/workflows/release.yml`. It runs the tests, builds `laravel64.prg` with `petcat` and `laravel64.d64` with `c1541`, and attaches both files to the release. The disk name is `LARAVEL 64` and the disk ID is `64`. A new tag gets a draft release, so the maintainer writes the notes before publishing.
+Source: Local run of the workflow commands: both files were the same, byte for byte, as the v1.0.0 files. VICE 3.10 loaded the disk image through the emulated 1541 drive.
