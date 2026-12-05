@@ -121,15 +121,7 @@ Do this pass on the changed files and on the commit and pull request text.
 
 ## Confidentiality pass
 
-Do this pass on the changed files and on the git text, including the BASIC source.
-
-- Do not name any repository except this one and its dependencies.
-- Do not name any real person except the copyright holder. Use generic names in sample data.
-- Use the names "Laravel" and "Commodore 64" only to describe the project and in the README disclaimer.
-- Do not name any AI session or review.
-- Do not give an internal evaluation of a tool or a company.
-- Do not add secrets, private notes or personal data.
-- Private rules are in `AGENTS.local.md`. This file is gitignored. Read it if it exists.
+Do this pass on the changed files and on the git text, including the BASIC source. The rules are in `AGENTS.local.md`. This file is gitignored. If it does not exist, ask the maintainer before you commit.
 
 ## How to report
 
