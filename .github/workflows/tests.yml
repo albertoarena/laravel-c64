@@ -10,7 +10,7 @@ jobs:
     # Homebrew's VICE includes the C64 ROMs.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install VICE
         run: brew install vice
         env:
@@ -19,7 +19,7 @@ jobs:
         run: ./test.sh
       - name: Keep the screens of a failed run
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-screens
           path: build/test/*/screen.png
