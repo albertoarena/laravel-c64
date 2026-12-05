@@ -1,5 +1,7 @@
 # Laravel 64
 
+[![tests](https://github.com/albertoarena/laravel-c64/actions/workflows/tests.yml/badge.svg)](https://github.com/albertoarena/laravel-c64/actions/workflows/tests.yml)
+
 A very small Laravel-shaped framework in Commodore 64 BASIC V2. A fun experiment.
 
 ![The Laravel 64 prompt in VICE: route:list, a blocked /admin, login, /admin again and inspire](docs/images/session.png)
@@ -45,6 +47,8 @@ This section lists only the parts that work.
    ```sh
    ./test.sh
    ```
+
+   GitHub Actions runs the same tests on each pull request and on `main`.
 
 ### VICE messages
 
