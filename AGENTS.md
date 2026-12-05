@@ -37,7 +37,7 @@ Exit code 1 is normal here. VICE stops at the cycle limit. VICE also prints line
 ./build.sh '/\n/users\n/nope\nexit\n'
 ```
 
-`./test.sh` runs the tests.
+`./test.sh` runs the tests. GitHub Actions runs it on each pull request and on `main` (`.github/workflows/tests.yml`).
 
 ## Workflow: tests first
 
