@@ -7,7 +7,7 @@
 50050 zt$="route:list output":za$=o$:gosub 60200
 50100 zt$="about is a command":r$="about":gosub 5000:za=d:ze=1:gosub 60100
 50110 zt$="about version":za$=left$(o$,24)
-50120 ze$="laravel 64, version 0.5"+chr$(13):gosub 60200
+50120 ze$="laravel 64, version 1.0"+chr$(13):gosub 60200
 50130 zt$="about memory line":za$=mid$(o$,25,13):ze$="free memory: "
 50140 gosub 60200
 50150 zt$="free memory above 0":za=f>0:ze=-1:gosub 60100

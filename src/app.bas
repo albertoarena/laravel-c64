@@ -63,7 +63,7 @@
 5160 goto 5120
 5200 rem about. o$ version and free memory, f free bytes.
 5210 f=fre(0):if f<0 then f=f+65536
-5220 o$="laravel 64, version 0.5"+chr$(13)+"free memory: "
+5220 o$="laravel 64, version 1.0"+chr$(13)+"free memory: "
 5230 o$=o$+mid$(str$(f),2)+" bytes":return
 5300 rem inspire. o$ one line from the list, at random.
 5310 restore
