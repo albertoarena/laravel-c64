@@ -2,7 +2,7 @@
 
 A very small Laravel-shaped framework in Commodore 64 BASIC V2. A fun experiment.
 
-![The Laravel 64 prompt in VICE: four paths with their responses, then exit](docs/images/router.png)
+![The Laravel 64 prompt in VICE: route:list, a blocked /admin, login, /admin again and inspire](docs/images/session.png)
 
 ## What it does
 
