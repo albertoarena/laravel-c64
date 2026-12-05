@@ -29,6 +29,8 @@ This section lists only the parts that work.
 
 ## Run it
 
+To run it without a build, download `laravel64.prg` or `laravel64.d64` from the [latest release](https://github.com/albertoarena/laravel-c64/releases/latest).
+
 1. Install the VICE emulator. On macOS, run `brew install vice`.
 2. Build and run the program. The argument is the text to type at the prompt:
 

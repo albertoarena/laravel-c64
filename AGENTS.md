@@ -39,6 +39,8 @@ Exit code 1 is normal here. VICE stops at the cycle limit. VICE also prints line
 
 `./test.sh` runs the tests. GitHub Actions runs it on each pull request and on `main` (`.github/workflows/tests.yml`).
 
+A `v*` tag starts `.github/workflows/release.yml`. It builds `laravel64.prg` and `laravel64.d64` and attaches them to the release. A new tag gets a draft release.
+
 ## Workflow: tests first
 
 This project follows TDD. Each test runs in VICE, so a test run takes a few seconds.
